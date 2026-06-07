@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Municipality of Ayungon – Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GLOBAL RESET & CSS VARIABLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:        rgb(22, 163, 74);
+  --green-dark:   rgb(15, 118, 54);
+  --green-deeper: rgb(5,  78,  35);
+  --green-light:  rgba(22, 163, 74, 0.08);
+  --white:        #ffffff;
+  --black:        #000000;
+  --text:         #111111;
+  --text-mid:     #444444;
+  --text-muted:   #777777;
+  --border:       rgba(0,0,0,0.09);
+  --shadow-sm:    0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.10);
+  --radius:       8px;
+  --radius-lg:    12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   HEADER / NAVBAR
+   ============================================================ */
+.site-header {
+  background: var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  gap: 0;
+}
+
+/* ── Brand / Logo ── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  padding-right: 32px;
+  flex-shrink: 0;
+}
+
+.nav-logo-wrap {
+  width: 60px;
+  height: 85px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+.nav-logo-wrap .logo-fallback {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.nav-brand-text .t1 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.2;
+}
+.nav-brand-text .t2 {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1;
+}
+
+/* ── Desktop nav links ── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+}
+.nav-links > li {
+  height: 100%;
+  position: relative;
+}
+.nav-links > li > a,
+.nav-links > li > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 16px;
+  color: rgba(255,255,255,0.88);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-links > li > a:hover,
+.nav-links > li > button:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+.nav-links > li > a.active {
+  color: #fff;
+  background: rgba(0,0,0,0.12);
+}
+
+/* Dropdown */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--white);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.nav-has-dropdown:hover .nav-dropdown,
+.nav-has-dropdown.open  .nav-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-dropdown a {
+  display: block;
+  padding: 10px 18px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  transition: background 0.15s, color 0.15s;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.nav-dropdown a:last-child { border-bottom: none; }
+.nav-dropdown a:hover {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+.nav-caret { font-size: 9px; transition: transform 0.2s; }
+.nav-has-dropdown:hover .nav-caret,
+.nav-has-dropdown.open  .nav-caret { transform: rotate(180deg); }
+
+/* ── Tagline pill ── */
+.nav-tagline {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+.nav-tagline img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  display: block;
+}
+.nav-tagline .tagline-fallback {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.88);
+  white-space: nowrap;
+}
+
+/* Mobile hamburger */
+.nav-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  margin-left: 12px;
+  flex-direction: column;
+  gap: 5px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+/* Mobile nav panel */
+.mobile-nav {
+  display: none;
+  background: var(--green-dark);
+  padding: 12px 0 16px;
+}
+.mobile-nav.open { display: block; }
+.mobile-nav a,
+.mobile-nav-group-title {
+  display: block;
+  padding: 11px 24px;
+  color: rgba(255,255,255,0.88);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.mobile-nav-group-title {
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-top: 14px;
+}
+.mobile-nav a:hover { background: rgba(255,255,255,0.08); }
+.mobile-nav-sub a { padding-left: 36px; font-size: 13px; font-weight: 400; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 88vh;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(5,40,20,0.80)   0%,
+      rgba(8,55,25,0.72) 50%,
+      rgba(15,70,35,0.60) 100%
+    ),
+    url('ayungon_municipality.jpg') center center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 80px 50px;
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 12px;
+  animation: fadeUp 0.8s ease both 0.1s;
+  font-weight: 500;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 0.90;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  animation: fadeUp 0.9s ease both 0.2s;
+}
+.hero-province {
+  font-size: 15px;
+  color: var(--green);
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+  animation: fadeUp 0.9s ease both 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-province::before,
+.hero-province::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1.5px;
+  background: var(--green);
+}
+.hero-wheat { font-size: 18px; }
+.hero-tagline-text {
+  max-width: 460px;
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.80;
+  margin-bottom: 34px;
+  animation: fadeUp 0.9s ease both 0.35s;
+}
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.9s ease both 0.45s;
+}
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  padding: 11px 26px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 2px solid var(--green);
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
+.btn-outline-white {
+  color: rgba(255,255,255,0.90);
+  padding: 11px 26px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.35);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+
+/* Quick feature cards below hero */
+.hero-cards {
+  background: #fff;
+  position: relative;
+  z-index: 3;
+  padding: 0 80px 0;
+}
+.hero-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  background: #fff;
+  border-top: 3px solid #f0f0f0;
+}
+.hc-item {
+  padding: 20px 16px 20px;
+  border-right: 1px solid #ebebeb;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+.hc-item:last-child { border-right: none; }
+.hc-item:hover { background: #f9fafb; }
+.hc-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #e8f5ec;
+  position: relative;
+}
+.hc-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.hc-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.hc-title { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.hc-desc  { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
+.hc-link  { font-size: 11.5px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ============================================================
+   ANNOUNCEMENT STRIP
+   ============================================================ */
+.announce-strip {
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 44px;
+}
+.announce-label {
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.announce-track { overflow: hidden; flex: 1; height: 100%; display: flex; align-items: center; }
+.announce-items {
+  display: flex;
+  gap: 36px;
+  animation: marquee 32s linear infinite;
+  white-space: nowrap;
+}
+.announce-items:hover { animation-play-state: paused; }
+.announce-item {
+  font-size: 12.5px;
+  color: var(--text-mid);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.announce-item:hover { color: var(--green); }
+.announce-dot { width: 4px; height: 4px; background: #ccc; border-radius: 50%; }
+.announce-viewall {
+  margin-left: 20px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.main-section {
+  background: #f3f4f5;
+  padding: 28px 0 48px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ============================================================
+   LEFT COLUMN
+   ============================================================ */
+.left-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.left-col-title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.left-col-title::after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.view-all-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s;
+}
+.view-all-link:hover { color: var(--green-dark); }
+
+/* Projects list */
+.project-list { display: flex; flex-direction: column; gap: 12px; }
+.project-item {
+  background: #fff;
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.project-item:hover { box-shadow: var(--shadow-md); }
+.project-item-thumb {
+  background: linear-gradient(135deg, #1a5c2a, #2e7d46);
+  aspect-ratio: 1;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.project-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.project-item-body { padding: 12px 14px; }
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+.status-ongoing { background: rgba(22,163,74,0.12); color: #15803d; }
+.status-done    { background: rgba(59,130,246,0.1);  color: #2563eb; }
+.project-name { font-size: 13px; font-weight: 700; color: var(--black); line-height: 1.35; margin-bottom: 4px; }
+.project-meta { display: flex; gap: 14px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
+.project-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* Location section */
+.location-section {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-top: 24px;
+}
+.location-header {
+  background: var(--green);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.map-embed { width: 100%; border: none; display: block; }
+.map-bottom {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.map-address { font-size: 12px; color: var(--text-mid); }
+.btn-map-open {
+  background: var(--green);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-map-open:hover { background: var(--green-dark); }
+
+/* ============================================================
+   SIDEBAR WIDGETS
+   ============================================================ */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.widget {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #e8e8e8;
+}
+.widget-head {
+  background: var(--green);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.widget-head-left { display: flex; align-items: center; gap: 8px; }
+.widget-head-icon  { font-size: 15px; }
+.widget-head-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+}
+.widget-head-link {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.widget-body { padding: 14px; }
+
+/* Weather widget */
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 12px;
+}
+.weather-icon-big { font-size: 3rem; }
+.weather-temp-block {}
+.weather-temp {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: var(--black);
+  line-height: 1;
+}
+.weather-temp sup { font-size: 1.2rem; color: var(--text-muted); }
+.weather-desc { font-size: 13.5px; color: var(--text-mid); margin-top: 2px; }
+.weather-location { font-size: 11px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; }
+.weather-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ws-box {
+  background: #f5faf6;
+  border-radius: 7px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.ws-label { font-size: 9.5px; color: var(--text-muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.ws-val   { font-size: 14px; font-weight: 700; color: var(--black); }
+.weather-forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.wf-day {
+  text-align: center;
+  padding: 7px 4px;
+  border-radius: 7px;
+  background: #f5faf6;
+}
+.wf-label { font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+.wf-icon  { font-size: 1.1rem; margin-bottom: 3px; }
+.wf-temp  { font-size: 12px; font-weight: 700; color: var(--black); }
+.weather-source { font-size: 10px; color: var(--text-muted); text-align: center; margin-top: 10px; display: flex; justify-content: space-between; }
+
+/* Events widget */
+.event-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.event-item:last-child { border-bottom: none; padding-bottom: 0; }
+.event-date-box {
+  width: 44px;
+  min-width: 44px;
+  background: var(--green);
+  border-radius: 7px;
+  padding: 5px 4px;
+  text-align: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.event-date-box .ed-month { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+.event-date-box .ed-day { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1; font-weight: 600; }
+.event-info {}
+.event-title-sm { font-size: 12.5px; font-weight: 700; color: var(--black); line-height: 1.35; margin-bottom: 3px; }
+.event-meta-sm  { font-size: 10.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 1px; }
+
+/* Social / Follow widget */
+.social-follow-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.social-follow-item:last-child { border-bottom: none; padding-bottom: 0; }
+.social-follow-item:hover { background: #f7f7f7; margin: 0 -6px; padding: 10px 6px; }
+.sf-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.sf-logo.fb  { background: #1877f2; }
+.sf-logo.yt  { background: #ff0000; }
+.sf-logo.pio { background: var(--green); font-size: 11px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+.sf-name  { font-size: 13px; font-weight: 700; color: var(--black); line-height: 1.25; }
+.sf-desc  { font-size: 11px; color: var(--text-muted); }
+
+/* Bi-Location widget */
+.biloc-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f0; }
+.biloc-item:last-child { border-bottom: none; padding-bottom: 0; }
+.biloc-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.biloc-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.5; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background: var(--green-deeper);
+  color: rgba(255,255,255,0.80);
+  padding: 44px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1.2fr 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.footer-brand {}
+.footer-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.footer-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.footer-seal img { width: 100%; height: 100%; object-fit: contain; }
+.footer-brand-name { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.3; }
+.footer-brand-sub  { font-size: 11px; color: rgba(255,255,255,0.45); }
+.footer-brand p    { font-size: 12.5px; line-height: 1.75; color: rgba(255,255,255,0.52); margin-bottom: 18px; max-width: 280px; }
+.social-links { display: flex; gap: 8px; }
+.social-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #fff; transition: background 0.15s;
+}
+.social-btn:hover { background: rgba(255,255,255,0.20); }
+.footer-col h4 {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px;
+}
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.72); padding: 3.5px 0; transition: color 0.15s; }
+.footer-col a:hover { color: #fff; }
+
+/* QR code column */
+.footer-qr { text-align: center; }
+.footer-qr-box {
+  width: 90px; height: 90px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 50px;
+  overflow: hidden;
+}
+.footer-qr-box img { width: 100%; height: 100%; object-fit: cover; }
+.footer-qr-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-qr-sub { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+
+.footer-bottom {
+  padding: 15px 0; display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; color: rgba(255,255,255,0.35);
+}
+.footer-bottom a { color: rgba(255,255,255,0.4); margin-left: 16px; transition: color 0.15s; }
+.footer-bottom a:hover { color: #fff; }
+
+/* ============================================================
+   SHARED UTILS
+   ============================================================ */
+.btn-outline-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--green);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.btn-outline-green:hover { background: var(--green); color: #fff; transform: translateY(-1px); }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .hero-cards { padding: 0 20px; }
+  .hero-cards-grid { grid-template-columns: repeat(5, 1fr); }
+  .content-grid { grid-template-columns: 1fr 300px; }
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 900px) {
+  .hero-body { padding: 60px 32px 44px; }
+  .hero-cards { padding: 0 16px; }
+  .hero-cards-grid { grid-template-columns: repeat(3, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+  .sidebar { order: -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-search { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero-body { padding: 50px 20px 36px; }
+  .hero-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER & NAVIGATION — dark forest green
+     ============================================================ --><header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+
+      <!--
+        Brand logo — using apple-touch-icon.png.
+        object-fit:contain + padding:3px ensures the whole seal
+        is visible without being clipped or squashed.
+      -->
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-wrap">
+          <img
+            src="apple-touch-icon.png"
+            alt="Seal of the Municipality of Ayungon"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <span class="logo-fallback" style="display:none;">🛡</span>
+        </div>
+        <div class="nav-brand-text">
+          <div class="t1">Municipality of Ayungon</div>
+          <div class="t2">Negros Oriental, Philippines</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/disclosure.html">Full Disclosure</a></li>
+        <li><a href="pages/public-bid.html">Bids &amp; Awards</a></li>
+        <li class="nav-has-dropdown">
+          <button type="button">
+            About the Town <span class="nav-caret">▾</span>
+          </button>
+          <div class="nav-dropdown">
+            <a href="pages/about-town.html">About Ayungon</a>
+            <a href="pages/history.html">History</a>
+            <a href="pages/culture.html">Culture</a>
+            <a href="pages/tradition.html">Tradition</a>
+            <a href="pages/barangays.html">Barangays</a>
+            <a href="pages/offices.html">Government Offices</a>
+            <a href="pages/mayors-office.html">Mayor's Office</a>
+            <a href="pages/tourism-office.html">Tourism Office</a>
+          </div>
+        </li>
+        <li><a href="pages/officials.html">Officials</a></li>
+        <li><a href="pages/contacts.html">Contacts</a></li>
+      </ul>
+
+      <!--
+        Tagline pill — displays AbanteAyungon.png as an image.
+        The pill has a fixed height; the image scales to fill it
+        while keeping its natural aspect ratio (width: auto).
+        If the image fails, the text fallback appears instead.
+      -->
+      <span class="nav-tagline">
+        <img
+          src="AbanteAyungon.png"
+          alt="Abante Ayungon"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+        >
+        <span class="tagline-fallback">Abante Ayungon</span>
+      </span>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </nav>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="pages/disclosure.html">Full Disclosure</a>
+    <a href="pages/public-bid.html">Bids &amp; Awards</a>
+    <div class="mobile-nav-group-title">About the Town</div>
+    <div class="mobile-nav-sub">
+      <a href="pages/about-town.html">About Ayungon</a>
+      <a href="pages/history.html">History</a>
+      <a href="pages/culture.html">Culture</a>
+      <a href="pages/tradition.html">Tradition</a>
+      <a href="pages/barangays.html">Barangays</a>
+      <a href="pages/offices.html">Government Offices</a>
+      <a href="pages/mayors-office.html">Mayor's Office</a>
+      <a href="pages/tourism-office.html">Tourism Office</a>
+    </div>
+    <a href="pages/officials.html">Officials</a>
+    <a href="pages/contacts.html">Contacts</a>
+  </div>
+</header>
+
+
+
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-body">
+    <p class="hero-eyebrow">Republic of the Philippines &nbsp;·&nbsp; Province of Negros Oriental</p>
+    <h1 class="hero-title">Ayungon</h1>
+    <p class="hero-province">
+      <span class="hero-wheat">🌾</span>
+      Negros Oriental
+    </p>
+    <p class="hero-tagline-text">
+      The rice bowl of Central Negros — a peaceful community of healthy, God-fearing people,
+      moving ahead in a sustainably-managed and ecologically-balanced environment.
+    </p>
+    <div class="hero-ctas">
+      <a href="pages/about-town.html" class="btn-primary">Discover Ayungon →</a>
+      <a href="pages/contacts.html" class="btn-outline-white">Contact LGU</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURE CARDS STRIP (below hero, white bg)
+     ============================================================ -->
+<div class="hero-cards">
+  <div class="hero-cards-grid">
+    <a href="pages/about-town.html" class="hc-item">
+      <div class="hc-img-wrap">
+        <img src="MtQuisaw.jpg" alt="Discover Ayungon"
+          onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#166534,#22c55e)';">
+        <div class="hc-badge">🌿</div>
+      </div>
+      <div class="hc-title">Discover Ayungon</div>
+      <div class="hc-desc">Learn about our history, culture, tourist spots and natural beauty.</div>
+      <div class="hc-link">Explore More →</div>
+    </a>
+    <a href="pages/public-bid.html" class="hc-item">
+      <div class="hc-img-wrap">
+        <img src="projects.jpg" alt="Projects & Programs"
+          onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#1e4d2b,#2d6a4f)';">
+        <div class="hc-badge">🏛</div>
+      </div>
+      <div class="hc-title">Projects &amp; Programs</div>
+      <div class="hc-desc">Updates on our ongoing and completed infrastructure projects.</div>
+      <div class="hc-link">View Projects →</div>
+    </a>
+    <a href="pages/events.html" class="hc-item">
+      <div class="hc-img-wrap">
+        <img src="fiestival.jpg" alt="Events & Activities"
+          onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#7b341e,#c05621)';">
+        <div class="hc-badge">📅</div>
+      </div>
+      <div class="hc-title">Events &amp; Activities</div>
+      <div class="hc-desc">Stay updated with our upcoming events and local activities.</div>
+      <div class="hc-link">View Events →</div>
+    </a>
+    <a href="pages/services.html" class="hc-item">
+      <div class="hc-img-wrap">
+        <img src="services.jpg" alt="Services"
+          onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#1a365d,#2b6cb0)';">
+        <div class="hc-badge">📋</div>
+      </div>
+      <div class="hc-title">Services</div>
+      <div class="hc-desc">Access LGU services and downloadable forms.</div>
+      <div class="hc-link">View Services →</div>
+    </a>
+    <a href="#news-section" class="hc-item">
+      <div class="hc-img-wrap">
+        <img src="announcements.jpg" alt="Announcements"
+          onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#44337a,#6b46c1)';">
+        <div class="hc-badge">📣</div>
+      </div>
+      <div class="hc-title">Announcements</div>
+      <div class="hc-desc">Latest news, advisories and important announcements.</div>
+      <div class="hc-link">Read More →</div>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     ANNOUNCEMENT STRIP
+     ============================================================ -->
+<div class="announce-strip">
+  <span class="announce-label">📣 Latest Announcements</span>
+  <div class="announce-track">
+    <div class="announce-items" id="announceItems">
+      <span class="announce-item">Annual Procurement Plan 2026 now available for download</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Bid Out: Q2 2026 Goods &amp; Civil Works — deadline June 30</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Tabo-Banay 2026 — Annual Township Commemoration on July 15</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Humayan Festival of Banban — Rice Harvest Celebration August 2026</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Iniban Marine Sanctuary named Top 10 Best MPA in the Philippines</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Annual Procurement Plan 2026 now available for download</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Bid Out: Q2 2026 Goods &amp; Civil Works — deadline June 30</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Tabo-Banay 2026 — Annual Township Commemoration on July 15</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Humayan Festival of Banban — Rice Harvest Celebration August 2026</span>
+      <span class="announce-dot"></span>
+      <span class="announce-item">Iniban Marine Sanctuary named Top 10 Best MPA in the Philippines</span>
+    </div>
+  </div>
+  <a href="#" class="announce-viewall">View All</a>
+</div>
+
+
+<!-- ============================================================
+     MAIN CONTENT: PROJECTS + SIDEBAR
+     ============================================================ -->
+<section class="main-section" id="news-section">
+  <div class="container">
+    <div class="content-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Latest Projects -->
+        <div class="left-col-header">
+          <div class="left-col-title">Latest Projects</div>
+          <a href="pages/disclosure.html" class="view-all-link">View All Projects →</a>
+        </div>
+
+        <div class="project-list">
+          <div class="project-item">
+            <div class="project-item-thumb">
+              <img src="news/road-banban.jpg" alt="Road Concreting"
+                onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#1a5c2a,#2e7d46)';">
+            </div>
+            <div class="project-item-body">
+              <span class="project-status status-ongoing">● Ongoing</span>
+              <div class="project-name">Road Concreting – Basnagay-Banban to Proper Road</div>
+              <div class="project-meta">
+                <span>🏛 Municipal Fund</span>
+                <span>📅 Target: December 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-item-thumb">
+              <img src="news/iniban-sanctuary.jpg" alt="Iniban Marine Sanctuary"
+                onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#064e3b,#065f46)';">
+            </div>
+            <div class="project-item-body">
+              <span class="project-status status-ongoing">● Ongoing</span>
+              <div class="project-name">Iniban Marine Sanctuary Enhancement &amp; Ecotourism Development</div>
+              <div class="project-meta">
+                <span>🏛 Tourism &amp; Environment Fund</span>
+                <span>📅 Target: March 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-item-thumb">
+              <img src="news/swip-banban.jpg" alt="SWIP Banban"
+                onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#1e3a5f,#2c5282)';">
+            </div>
+            <div class="project-item-body">
+              <span class="project-status status-done">✓ Completed</span>
+              <div class="project-name">Small Water Impounding Project (SWIP) – Banban Eco Park Phase 2</div>
+              <div class="project-meta">
+                <span>🏛 Agricultural Fund</span>
+                <span>📅 Completed: May 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-item-thumb">
+              <img src="news/greening.jpg" alt="National Greening Program"
+                onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#22543d,#276749)';">
+            </div>
+            <div class="project-item-body">
+              <span class="project-status status-ongoing">● Ongoing</span>
+              <div class="project-name">National Greening Program – Mechanized Nursery Facility Expansion</div>
+              <div class="project-meta">
+                <span>🏛 DENR Partnership</span>
+                <span>📅 Target: June 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-item-thumb">
+              <img src="news/municipal-hall.jpg" alt="Municipal Hall Renovation"
+                onerror="this.src=''; this.parentElement.style.background='linear-gradient(135deg,#4a2c6e,#6b46c1)';">
+            </div>
+            <div class="project-item-body">
+              <span class="project-status status-done">✓ Completed</span>
+              <div class="project-name">Municipal Hall Renovation – Phase 1 Facade Restoration</div>
+              <div class="project-meta">
+                <span>🏛 Local Development Fund</span>
+                <span>📅 Completed: April 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="location-section" id="dashboard">
+          <div class="location-header">
+            📍 Our Location
+          </div>
+          <iframe
+            class="map-embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62737.07!2d122.972!3d9.895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33ab1e8cb5db65ab%3A0xc5e5ee44f3d65e3a!2sAyungon%2C%20Negros%20Oriental!5e0!3m2!1sen!2sph!4v1"
+            width="100%" height="230"
+            style="border:0; display:block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-bottom">
+            <div class="map-address">
+              <div style="font-size:12.5px; font-weight:700; color:var(--black); margin-bottom:2px;">📍 Poblacion, Ayungon, Negros Oriental 6210</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Watch our latest, Negros Oriental &nbsp;·&nbsp; @ayungon.office@lgu.mail.ph</div>
+            </div>
+            <a href="https://maps.google.com/?q=Ayungon,+Negros+Oriental" target="_blank" class="btn-map-open">
+              📍 Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div><!-- end left column -->
+
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- WEATHER WIDGET -->
+        <div class="widget">
+          <div class="widget-head">
+            <div class="widget-head-left">
+              <span class="widget-head-icon">🌤</span>
+              <span class="widget-head-title">Weather Update</span>
+            </div>
+          </div>
+          <div class="widget-body">
+            <div class="weather-main">
+              <div class="weather-icon-big" id="dw-icon">⛅</div>
+              <div class="weather-temp-block">
+                <div class="weather-temp"><span id="dw-temp">30</span><sup>°C</sup></div>
+                <div class="weather-desc" id="dw-desc">Partly Cloudy</div>
+                <div class="weather-location">Ayungon, Negros Oriental</div>
+              </div>
+            </div>
+            <div class="weather-stats">
+              <div class="ws-box">
+                <div class="ws-label">Humidity</div>
+                <div class="ws-val" id="dw-humidity">78%</div>
+              </div>
+              <div class="ws-box">
+                <div class="ws-label">Wind</div>
+                <div class="ws-val" id="dw-wind">14 km/h</div>
+              </div>
+              <div class="ws-box">
+                <div class="ws-label">Feels Like</div>
+                <div class="ws-val" id="dw-feels">33°C</div>
+              </div>
+              <div class="ws-box">
+                <div class="ws-label">UV Index</div>
+                <div class="ws-val" id="dw-uv">High</div>
+              </div>
+            </div>
+            <div class="weather-forecast">
+              <div class="wf-day"><div class="wf-label">Mon</div><div class="wf-icon">⛅</div><div class="wf-temp">27°C</div></div>
+              <div class="wf-day"><div class="wf-label">Tue</div><div class="wf-icon">🌦</div><div class="wf-temp">28°C</div></div>
+              <div class="wf-day"><div class="wf-label">Wed</div><div class="wf-icon">🌧</div><div class="wf-temp">27°C</div></div>
+              <div class="wf-day"><div class="wf-label">Thu</div><div class="wf-icon">⛅</div><div class="wf-temp">27°C</div></div>
+              <div class="wf-day"><div class="wf-label">Fri</div><div class="wf-icon">🌤</div><div class="wf-temp">27°C</div></div>
+            </div>
+            <div class="weather-source">
+              <span>Source: PAGASA</span>
+              <span id="weather-updated">Updated: loading...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING EVENTS WIDGET -->
+        <div class="widget">
+          <div class="widget-head">
+            <div class="widget-head-left">
+              <span class="widget-head-icon">📅</span>
+              <span class="widget-head-title">Upcoming Events</span>
+            </div>
+            <a href="#" class="widget-head-link">View All →</a>
+          </div>
+          <div class="widget-body">
+            <div class="event-item">
+              <div class="event-date-box">
+                <div class="ed-month">Jun</div>
+                <div class="ed-day">26</div>
+              </div>
+              <div class="event-info">
+                <div class="event-title-sm">Ayungon Queen 2026 Coronation Night</div>
+                <div class="event-meta-sm">
+                  <span>🕗 8:00 PM | Ayungon Town Square</span>
+                </div>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date-box">
+                <div class="ed-month">Jul</div>
+                <div class="ed-day">15</div>
+              </div>
+              <div class="event-info">
+                <div class="event-title-sm">Araw ng Ayungon Celebration</div>
+                <div class="event-meta-sm">
+                  <span>📍 All Day Event | Municipal Grounds</span>
+                </div>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date-box">
+                <div class="ed-month">Aug</div>
+                <div class="ed-day">05</div>
+              </div>
+              <div class="event-info">
+                <div class="event-title-sm">Feast of Our Patron Saint (San Lorenzo Ruiz)</div>
+                <div class="event-meta-sm">
+                  <span>⛪ Religious Celebration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOLLOW US WIDGET -->
+        <div class="widget">
+          <div class="widget-head">
+            <div class="widget-head-left">
+              <span class="widget-head-icon">👥</span>
+              <span class="widget-head-title">Follow Us</span>
+            </div>
+          </div>
+          <div class="widget-body">
+            <a href="https://www.facebook.com/municipalityofayungon" target="_blank" rel="noopener" class="social-follow-item">
+              <div class="sf-logo fb">📘</div>
+              <div>
+                <div class="sf-name">Municipality of Ayungon</div>
+                <div class="sf-desc">Follow our official Facebook page</div>
+              </div>
+            </a>
+            <a href="#" class="social-follow-item">
+              <div class="sf-logo yt">▶️</div>
+              <div>
+                <div class="sf-name">Ayungon LGU</div>
+                <div class="sf-desc">Watch our latest videos</div>
+              </div>
+            </a>
+            <a href="#" class="social-follow-item">
+              <div class="sf-logo pio">PIO</div>
+              <div>
+                <div class="sf-name">Ayungon PIO</div>
+                <div class="sf-desc">Stay informed with our updates</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- BI-LOCATION WIDGET -->
+        <div class="widget">
+          <div class="widget-head">
+            <div class="widget-head-left">
+              <span class="widget-head-icon">📍</span>
+              <span class="widget-head-title">Bi Location</span>
+            </div>
+          </div>
+          <div class="widget-body">
+            <div class="biloc-item">
+              <div class="biloc-icon">📍</div>
+              <div class="biloc-text">Poblacion, Ayungon, Negros Oriental 6210</div>
+            </div>
+            <div class="biloc-item">
+              <div class="biloc-icon">▶</div>
+              <div class="biloc-text">Watch our latest, Negros Oriental</div>
+            </div>
+            <div class="biloc-item">
+              <div class="biloc-icon">✉️</div>
+              <div class="biloc-text">@ayungon.office@lgu.mail.ph</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end sidebar -->
+    </div><!-- end content-grid -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER — dark forest green
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <div class="footer-seal">
+            <img src="apple-touch-icon.png" alt="Seal"
+              onerror="this.style.display='none';">
+          </div>
+          <div>
+            <div class="footer-brand-name">Municipality of Ayungon</div>
+            <div class="footer-brand-sub">Negros Oriental, Philippines</div>
+          </div>
+        </div>
+        <p>
+          Poblacion, Ayungon, Negros Oriental, Philippines G2C2B Gateway to community with
+          transparency, accountability, and dedication since 1921.
+        </p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/municipalityofayungon" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+          <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="pages/disclosure.html">Full Disclosure</a>
+        <a href="pages/public-bid.html">Projects</a>
+        <a href="pages/events.html">Events</a>
+        <a href="pages/services.html">Services</a>
+        <a href="pages/contacts.html">Contact</a>
+      </div>
+
+      <!-- About Ayungon -->
+      <div class="footer-col">
+        <h4>About Ayungon</h4>
+        <a href="pages/history.html">History</a>
+        <a href="pages/culture.html">Culture</a>
+        <a href="pages/tourism-office.html">Tourism</a>
+        <a href="pages/tradition.html">Tradition</a>
+        <a href="pages/barangays.html">Barangays</a>
+        <a href="pages/officials.html">Officials</a>
+      </div>
+
+      <!-- Contact Us -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a href="tel:035420-5276">(035) 420-5276</a>
+        <a href="tel:09173200557">0917-3200-557</a>
+        <a href="mailto:mayor.office@ayungon.gov.ph">mayor.office@ayungon.gov.ph</a>
+        <a href="mailto:hrmo@ayungon.gov.ph">HRMO Email</a>
+        <a href="mailto:hrmo@ayungon.gov.ph">hrmo@ayungon.gov.ph</a>
+      </div>
+
+      <!-- QR Code -->
+      <div class="footer-col footer-qr">
+        <h4>Scan Me</h4>
+        <div class="footer-qr-box">
+          <img src="qr-code.png" alt="QR Code"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:42px\'>📱</span>';">
+        </div>
+        <div class="footer-qr-label">Scan Me</div>
+        <div class="footer-qr-sub">Visit our website</div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Municipality of Ayungon, Negros Oriental. All rights reserved.</span>
+      <div>
+        <a href="#">Republic of the Philippines</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* Mobile hamburger */
+var hamburger = document.getElementById('hamburgerBtn');
+var mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', function () {
+  mobileNav.classList.toggle('open');
+});
+
+/* Dropdown close on outside click */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.nav-has-dropdown').forEach(function (el) {
+    if (!el.contains(e.target)) el.classList.remove('open');
+  });
+});
+document.querySelectorAll('.nav-has-dropdown > button').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    btn.closest('.nav-has-dropdown').classList.toggle('open');
+    e.stopPropagation();
+  });
+});
+
+/* Live Weather via Open-Meteo */
+(function fetchWeather() {
+  var lat = 9.9, lon = 123.0;
+  var url = 'https://api.open-meteo.com/v1/forecast'
+    + '?latitude=' + lat + '&longitude=' + lon
+    + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m'
+    + '&daily=weather_code,temperature_2m_max'
+    + '&timezone=Asia%2FManila&forecast_days=6';
+
+  var weatherIcons = {
+    0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',
+    51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',
+    71:'🌨',80:'🌦',81:'🌧',82:'🌩',95:'⛈',96:'⛈',99:'⛈'
+  };
+  var weatherDesc = {
+    0:'Clear Sky',1:'Mostly Clear',2:'Partly Cloudy',3:'Overcast',
+    45:'Foggy',48:'Foggy',51:'Light Drizzle',53:'Drizzle',55:'Heavy Drizzle',
+    61:'Light Rain',63:'Moderate Rain',65:'Heavy Rain',71:'Snow',
+    80:'Light Showers',81:'Moderate Showers',82:'Heavy Showers',
+    95:'Thunderstorm',96:'Hail Storm',99:'Thunderstorm with Hail'
+  };
+
+  fetch(url)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var c = d.current, code = c.weather_code;
+      var el;
+      el = document.getElementById('dw-icon');     if (el) el.textContent = weatherIcons[code] || '🌡';
+      el = document.getElementById('dw-temp');     if (el) el.textContent = Math.round(c.temperature_2m);
+      el = document.getElementById('dw-desc');     if (el) el.textContent = weatherDesc[code] || 'Variable';
+      el = document.getElementById('dw-humidity'); if (el) el.textContent = Math.round(c.relative_humidity_2m) + '%';
+      el = document.getElementById('dw-wind');     if (el) el.textContent = Math.round(c.wind_speed_10m) + ' km/h';
+      el = document.getElementById('dw-feels');    if (el) el.textContent = Math.round(c.apparent_temperature) + '°C';
+
+      // UV Index estimate from weather code
+      var uv = (code === 0 || code === 1) ? 'High' : (code <= 3 ? 'Moderate' : 'Low');
+      el = document.getElementById('dw-uv'); if (el) el.textContent = uv;
+
+      var days = d.daily;
+      var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      var today = new Date().getDay();
+      document.querySelectorAll('.wf-day').forEach(function (box, i) {
+        var lbl = box.querySelector('.wf-label');
+        var ico = box.querySelector('.wf-icon');
+        var tmp = box.querySelector('.wf-temp');
+        if (lbl && days.temperature_2m_max[i + 1] !== undefined) {
+          lbl.textContent = dayNames[(today + 1 + i) % 7];
+          ico.textContent = weatherIcons[days.weather_code[i + 1]] || '⛅';
+          tmp.textContent = Math.round(days.temperature_2m_max[i + 1]) + '°C';
+        }
+      });
+
+      // Update timestamp
+      var now = new Date();
+      var upd = document.getElementById('weather-updated');
+      if (upd) {
+        upd.textContent = 'Updated: ' + now.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })
+          + ' ' + now.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' });
+      }
+    })
+    .catch(function () { /* keep HTML defaults */ });
+})();
+
+/* Auto-refresh every 30 min */
+setInterval(function () { location.reload(); }, 30 * 60 * 1000);
+</script>
+
+</body>
+</html>
